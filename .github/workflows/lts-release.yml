@@ -29,7 +29,7 @@ jobs:
   # ── 1. Retag Docker images (genai-engine-cpu, genai-engine-gpu, ml-engine)
   retag-docker-images:
     name: Retag engine Docker images
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     environment: shared-protected-branch-secrets
     steps:
       - uses: actions/checkout@v4
@@ -70,7 +70,7 @@ jobs:
   # ── 2. Package + push Helm charts (genai-engine, ml-engine) ─────────────
   publish-helm-charts:
     name: Publish helm charts
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     environment: shared-protected-branch-secrets
     permissions:
       contents: read

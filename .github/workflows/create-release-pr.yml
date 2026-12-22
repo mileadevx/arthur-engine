@@ -6,7 +6,7 @@ on:
 jobs:
   create-release-pr:
     environment: shared-protected-branch-secrets
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - name: Generate Arthur GitHub Automator App Token
         id: generate-token

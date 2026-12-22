@@ -26,7 +26,7 @@ jobs:
     if: |
       (github.ref == 'refs/heads/dev' || github.ref == 'refs/heads/main') &&
       startsWith(github.event.head_commit.message, 'Increment arthur-engine version')
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     env:
       GIT_DEPTH: 100
     steps:
@@ -55,7 +55,7 @@ jobs:
   # ── build wheel ───────────────────────────────────────────────────────────
   build-wheel:
     needs: generate-client
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     container: python:3.12-bullseye
     env:
       GIT_DEPTH: 100
@@ -97,7 +97,7 @@ jobs:
   # ── publish to PyPI ───────────────────────────────────────────────────────
   publish-pypi:
     needs: build-wheel
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     environment:
       name: shared-protected-branch-secrets
       url: https://pypi.org/project/arthur-observability-sdk/
@@ -119,7 +119,7 @@ jobs:
   create-git-tag:
     needs: publish-pypi
     if: github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'Increment arthur-engine version')
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     environment: shared-protected-branch-secrets
     steps:
       - name: Generate Arthur GitHub Automator App Token
@@ -157,7 +157,7 @@ jobs:
   generate-client-lts:
     name: Generate observability SDK client (LTS)
     if: github.ref_type == 'tag'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -181,7 +181,7 @@ jobs:
     name: Build observability SDK wheel (LTS)
     needs: generate-client-lts
     if: github.ref_type == 'tag'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     container: python:3.12-bullseye
     steps:
       - uses: actions/checkout@v4
@@ -223,7 +223,7 @@ jobs:
     name: Publish observability SDK to PyPI (LTS)
     needs: build-wheel-lts
     if: github.ref_type == 'tag'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     environment:
       name: shared-protected-branch-secrets
       url: https://pypi.org/project/arthur-observability-sdk/
