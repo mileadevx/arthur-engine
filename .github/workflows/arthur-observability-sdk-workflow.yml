@@ -8,7 +8,7 @@ on:
 
 jobs:
   generate-client:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     env:
       GIT_DEPTH: 100
     steps:
@@ -32,7 +32,7 @@ jobs:
 
   run-linter:
     needs: generate-client
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     container: python:3.12-bullseye
     env:
       GIT_DEPTH: 100
@@ -83,7 +83,7 @@ jobs:
 
   run-unit-tests:
     needs: generate-client
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     container: python:3.12-bullseye
     env:
       GIT_DEPTH: 100
@@ -108,7 +108,7 @@ jobs:
 
   run-integration-tests:
     needs: generate-client
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     container: python:3.12-bullseye
     env:
       GIT_DEPTH: 100
@@ -132,7 +132,7 @@ jobs:
           uv run --directory arthur-observability-sdk/python pytest tests -m "integration_tests" -v
 
   check-new-instrumentors:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     continue-on-error: true
     steps:
       - uses: actions/checkout@v5
@@ -141,7 +141,7 @@ jobs:
 
   check-docs:
     if: github.event_name == 'pull_request'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     continue-on-error: true
     permissions:
       contents: read
@@ -176,7 +176,7 @@ jobs:
 
   claude-code-review:
     if: github.event_name == 'pull_request' && github.event.pull_request.user.login != 'renovate' && github.event.pull_request.user.login != 'renovate[bot]'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     continue-on-error: true
     permissions:
       contents: read
