@@ -21,7 +21,7 @@ jobs:
   run-genai-engine-linter:
     needs: check-genai-engine-changes
     if: needs.check-genai-engine-changes.outputs.backend == 'true'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     container: python:3.12.9-bullseye
     env:
       SKIP: pytest-check,changelog-check
@@ -66,7 +66,7 @@ jobs:
   run-ml-engine-linter:
     needs: check-ml-engine-changes
     if: needs.check-ml-engine-changes.outputs.changed == 'true'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     container: python:3.13-bullseye
     env:
       SKIP: pytest-check,changelog-check
@@ -117,7 +117,7 @@ jobs:
   run-genai-engine-changelog-cop:
     needs: check-genai-engine-changes
     if: needs.check-genai-engine-changes.outputs.backend == 'true'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     container: python:3.12.9-bullseye
     steps:
       - uses: actions/checkout@v5
@@ -160,7 +160,7 @@ jobs:
       ) &&
       github.ref != 'refs/heads/main' &&
       github.ref != 'refs/heads/dev'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     outputs:
       backend: ${{ steps.changes.outputs.backend }}
       ui: ${{ steps.changes.outputs.ui }}
@@ -198,7 +198,7 @@ jobs:
       ) &&
       github.ref != 'refs/heads/main' &&
       github.ref != 'refs/heads/dev'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     outputs:
       changed: ${{ steps.changes.outputs.changed }}
     steps:
@@ -222,7 +222,7 @@ jobs:
       github.ref != 'refs/heads/main' &&
       github.ref != 'refs/heads/dev' &&
       needs.check-genai-engine-changes.outputs.ui == 'true'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 30
     env:
       GITLAB_UNIFY_FRONTEND_TOKEN: ${{ secrets.GITLAB_UNIFY_FRONTEND_TOKEN }}
@@ -275,7 +275,7 @@ jobs:
       github.ref != 'refs/heads/main' &&
       github.ref != 'refs/heads/dev' &&
       needs.check-genai-engine-changes.outputs.backend == 'true'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     container: python:3.12.9-bullseye
     steps:
       - uses: actions/checkout@v5
@@ -314,7 +314,7 @@ jobs:
   run-genai-engine-alembic-migration-check:
     needs: check-genai-engine-changes
     if: needs.check-genai-engine-changes.outputs.backend == 'true'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     container: python:3.12.9-bullseye
     services:
       postgres:
@@ -353,7 +353,7 @@ jobs:
   run-ml-engine-unit-tests:
     needs: check-ml-engine-changes
     if: needs.check-ml-engine-changes.outputs.changed == 'true'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     container: python:3.13-bullseye
     env:
       SKIP: pytest-check,changelog-check
@@ -384,7 +384,7 @@ jobs:
     if: |
       contains(github.event.head_commit.message, 'Increment arthur-engine version') &&
       (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/dev')
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 90
     permissions:
       contents: read
@@ -451,7 +451,7 @@ jobs:
     if: |
       contains(github.event.head_commit.message, 'Increment arthur-engine version') &&
       (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/dev')
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     permissions:
       contents: read
       security-events: write
@@ -520,7 +520,7 @@ jobs:
     if: |
       contains(github.event.head_commit.message, 'Increment arthur-engine version') &&
       (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/dev')
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     outputs:
       has_updates: ${{ steps.check-updates.outputs.has_updates }}
       current_hash: ${{ steps.check-updates.outputs.current_hash }}
@@ -572,7 +572,7 @@ jobs:
       needs.check-models-updates.outputs.has_updates == 'false' &&
       contains(github.event.head_commit.message, 'Increment arthur-engine version') &&
       (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/dev')
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - uses: actions/checkout@v5
       - uses: ./.github/workflows/composite-actions/setup-git
@@ -617,7 +617,7 @@ jobs:
       needs.check-models-updates.outputs.has_updates == 'false' &&
       contains(github.event.head_commit.message, 'Increment arthur-engine version') &&
       (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/dev')
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - uses: actions/checkout@v5
       - uses: ./.github/workflows/composite-actions/setup-git
@@ -660,7 +660,7 @@ jobs:
     if: |
       contains(github.event.head_commit.message, 'Increment arthur-engine version') &&
       (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/dev')
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     permissions:
       id-token: write
       contents: read
@@ -694,7 +694,7 @@ jobs:
     if: |
       (contains(github.event.head_commit.message, 'Increment arthur-engine version') &&
       (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/dev'))
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     permissions:
       packages: write
       contents: read
@@ -728,7 +728,7 @@ jobs:
     if: |
       contains(github.event.head_commit.message, 'Increment arthur-engine version') &&
       (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/dev')
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     permissions:
       contents: write
     steps:
@@ -747,7 +747,7 @@ jobs:
     if: |
       contains(github.event.head_commit.message, 'Increment arthur-engine version') &&
       (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/dev')
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     container: node:20-alpine
     environment: shared-protected-branch-secrets
     steps:
