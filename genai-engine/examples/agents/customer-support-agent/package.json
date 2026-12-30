@@ -31,7 +31,7 @@
     "@opentelemetry/sdk-trace-base": "^1.29.0",
     "@opentelemetry/sdk-trace-node": "^1.29.0",
     "ai": "^5.0.93",
-    "axios": "^1.7.9",
+    "axios": "^1.22.0",
     "libsql": "^0.5.22",
     "mastra": "0.13.4",
     "next": ">=15.5.4",
