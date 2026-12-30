@@ -6,7 +6,7 @@ on:
 jobs:
   create-release-pr:
     environment: shared-protected-branch-secrets
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     steps:
       - name: Generate Arthur GitHub Automator App Token
         id: generate-token
